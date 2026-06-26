@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regur · A Self-Sustaining Family Farm — Yadgir, Karnataka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241f1c;          /* regur black-brown */
+    --ink-soft:#403831;
+    --paper:#f4f1e9;        /* limewash */
+    --paper-2:#ece6d8;
+    --line:#d4cab6;
+    --ochre:#c8932b;        /* sun / energy */
+    --olive:#5d6b3a;        /* planting */
+    --crop:#3a5a40;         /* deep crop green */
+    --water:#2f6f72;        /* water */
+    --rust:#a8482a;         /* sparing accent */
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Source Serif 4",Georgia,serif;
+    font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px}
+  .mono{font-family:"Space Mono",ui-monospace,monospace}
+  h1,h2,h3,h4,.disp{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+  a{color:var(--rust)}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(36,31,28,.96);backdrop-filter:blur(6px);border-bottom:1px solid #000}
+  .topbar .wrap{display:flex;align-items:center;gap:18px;height:50px}
+  .topbar .brand{font-family:"Space Mono",monospace;color:var(--paper);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+  .topbar nav{margin-left:auto;display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}
+  .topbar nav::-webkit-scrollbar{display:none}
+  .topbar nav a{font-family:"Space Mono",monospace;color:#bdb2a0;text-decoration:none;font-size:12px;white-space:nowrap;letter-spacing:.04em}
+  .topbar nav a:hover{color:var(--ochre)}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--ink);color:var(--paper);padding:54px 0 40px;border-bottom:3px solid var(--ochre)}
+  .hero .eyebrow{font-family:"Space Mono",monospace;color:var(--ochre);letter-spacing:.28em;text-transform:uppercase;font-size:12px;margin-bottom:18px}
+  .hero h1{font-size:clamp(40px,7vw,82px);color:var(--paper);margin:0 0 8px}
+  .hero h1 .sub{display:block;font-weight:400;font-size:clamp(18px,2.6vw,26px);color:#ccc1ad;letter-spacing:0;margin-top:14px;font-family:"Source Serif 4",serif}
+  .hero .lede{max-width:640px;color:#ddd3bf;margin-top:18px}
+  .factstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#3a322c;border:1px solid #3a322c;margin-top:34px}
+  .factstrip div{background:var(--ink);padding:14px 16px}
+  .factstrip .k{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
+  .factstrip .v{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:19px;color:var(--paper);margin-top:4px}
+  .factstrip .v small{display:block;font-family:"Source Serif 4",serif;font-weight:400;font-size:12.5px;color:#a99e8b;letter-spacing:0;margin-top:2px}
+  @media(max-width:720px){.factstrip{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .secnum{font-family:"Space Mono",monospace;color:var(--rust);font-size:13px;letter-spacing:.2em}
+  h2{font-size:clamp(27px,4vw,40px);margin:6px 0 6px}
+  .standfirst{font-size:18.5px;color:var(--ink-soft);max-width:720px;margin:0 0 26px}
+  h3{font-size:22px;margin:34px 0 10px}
+  h4{font-size:16px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;margin:22px 0 6px;letter-spacing:0}
+  p{margin:0 0 14px}
+  ul,ol{margin:0 0 16px;padding-left:22px}
+  li{margin-bottom:7px}
+  strong{font-weight:600}
+
+  .callout{border-left:4px solid var(--ochre);background:var(--paper-2);padding:14px 18px;margin:20px 0;font-size:16px}
+  .callout.water{border-color:var(--water)}
+  .callout.warn{border-color:var(--rust)}
+  .callout .lab{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:4px}
+
+  /* ---------- tables ---------- */
+  .tablewrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line)}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fbf9f3}
+  caption{caption-side:top;text-align:left;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px 8px}
+  th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  thead th{background:var(--ink);color:var(--paper);font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.02em;border-bottom:none}
+  tbody tr:nth-child(even){background:#f3efe5}
+  td .mono,th .mono{font-size:13.5px}
+  .num{font-family:"Space Mono",monospace;white-space:nowrap}
+
+  /* phase color chips */
+  .chip{display:inline-block;font-family:"Space Mono",monospace;font-size:11px;padding:2px 8px;border-radius:2px;letter-spacing:.05em;color:#fff}
+  .p1{background:var(--crop)}.p2{background:var(--water)}.p3{background:var(--ochre);color:#2a1f08}.p4{background:var(--rust)}
+
+  /* drawing frame */
+  .drawing{background:#fbf9f3;border:1px solid var(--ink);margin:14px 0}
+  .drawing svg{display:block;width:100%;height:auto}
+  .drawcap{font-family:"Space Mono",monospace;font-size:11.5px;color:var(--ink-soft);padding:10px 14px;border-top:1px solid var(--line);letter-spacing:.03em}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+
+  .card{background:#fbf9f3;border:1px solid var(--line);padding:16px 18px}
+  .card h4{margin-top:0}
+
+  /* score bars */
+  .score{margin:8px 0 16px}
+  .score .row{display:flex;align-items:center;gap:12px;margin:9px 0}
+  .score .lbl{flex:0 0 190px;font-size:14.5px}
+  .score .track{flex:1;height:12px;background:var(--paper-2);border:1px solid var(--line);position:relative}
+  .score .fill{height:100%;background:var(--olive)}
+  .score .pct{flex:0 0 46px;text-align:right;font-family:"Space Mono",monospace;font-size:13px}
+  @media(max-width:600px){.score .lbl{flex:0 0 120px;font-size:13px}}
+
+  footer{background:var(--ink);color:#b8ad9a;padding:34px 0;font-size:14px}
+  footer .mono{color:var(--ochre)}
+
+  /* legend dots */
+  .lg{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.25)}
+
+  @media print{
+    .topbar{display:none}
+    section{break-inside:avoid;padding:24px 0}
+    .hero{padding:24px 0}
+    body{font-size:12px}
+    .drawing,.tablewrap,.card,.callout{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">Regur Farm · Yadgir</span>
+    <nav>
+      <a href="#plan">Master Plan</a>
+      <a href="#house">Farmhouse</a>
+      <a href="#outdoor">Outdoor</a>
+      <a href="#food">Food</a>
+      <a href="#livestock">Livestock</a>
+      <a href="#water">Water</a>
+      <a href="#energy">Energy</a>
+      <a href="#fence">Bio-fence</a>
+      <a href="#systems">Systems</a>
+      <a href="#money">Roadmap &amp; Cost</a>
+      <a href="#score">Score</a>
+      <a href="#pitfalls">Mistakes</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Permaculture Master Plan · 3.5 Acres · Phased over 5 Years</div>
+    <h1>Regur
+      <span class="sub">A cool, water-wise, self-feeding family farm on the black soil of the Deccan — built simply, expanded patiently, worth more every season.</span>
+    </h1>
+    <p class="lede">Named for <em>regur</em>, the black cotton soil under your feet. Eight people, one courtyard, a living boundary, and a water budget that has to survive a drought every third year. Everything here is designed around that last fact.</p>
+
+    <div class="factstrip">
+      <div><div class="k">Site</div><div class="v">3.5 acres<small>≈ 14,160 m² · ≈135 × 105 m</small></div></div>
+      <div><div class="k">Climate</div><div class="v">Semi-arid<small>45–49 °C summer peak</small></div></div>
+      <div><div class="k">Rainfall</div><div class="v">~650–700 mm<small>80% in Jun–Sep monsoon</small></div></div>
+      <div><div class="k">Soil</div><div class="v">Black cotton<small>regur — expansive clay</small></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 1. MASTER PLAN ================= -->
+<section id="plan">
+  <div class="wrap">
+    <div class="secnum">01 / LAND-USE MASTER PLAN</div>
+    <h2>Reading the land before drawing on it</h2>
+    <p class="standfirst">The plan follows three forces in order: where water wants to go, where the sun is harshest, and how far you'll want to walk each day. That gives the classic permaculture zoning — intensive things close, wild things far.</p>
+
+    <p>The layout below places the house slightly south-of-centre with its long axis running east–west (so the harsh low east/west sun only hits the short walls). Everything you touch daily — kitchen garden, herbs, plunge pool, sit-out — wraps the house. The orchard and food forest form the green core. The livestock shed sits on the <em>downwind (east) edge</em> so smells and flies blow away from the house, yet stays close to the fields that need its manure. The <strong>farm pond sits at the lowest corner</strong>, fed by swales that run along the contour, with the borewell and a ground-mounted solar array on the open, sunlit southern strip. A multi-layer bio-fence rings the whole boundary.</p>
+
+    <div class="drawing">
+      <svg viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zoning master plan of the 3.5 acre farm">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0V40" fill="none" stroke="#e6dfcd" stroke-width="1"/>
+          </pattern>
+          <pattern id="orchard" width="34" height="34" patternUnits="userSpaceOnUse">
+            <circle cx="17" cy="17" r="6.5" fill="#5d6b3a" opacity="0.5"/>
+          </pattern>
+          <pattern id="forest" width="26" height="26" patternUnits="userSpaceOnUse">
+            <circle cx="13" cy="13" r="5" fill="#3a5a40" opacity="0.55"/>
+          </pattern>
+          <pattern id="solar" width="22" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
+            <rect width="22" height="14" fill="#1d3a4a"/>
+            <rect x="1" y="1" width="9.5" height="5.5" fill="#2f6f72"/>
+            <rect x="11.5" y="1" width="9.5" height="5.5" fill="#2f6f72"/>
+            <rect x="1" y="7.5" width="9.5" height="5.5" fill="#2f6f72"/>
+            <rect x="11.5" y="7.5" width="9.5" height="5.5" fill="#2f6f72"/>
+          </pattern>
+        </defs>
+
+        <rect x="0" y="0" width="1000" height="760" fill="#fbf9f3"/>
+        <rect x="0" y="0" width="1000" height="760" fill="url(#grid)"/>
+
+        <!-- plot boundary + bio-fence band -->
+        <rect x="60" y="50" width="880" height="660" fill="none" stroke="#241f1c" stroke-width="2.5"/>
+        <rect x="60" y="50" width="880" height="660" fill="none" stroke="#5d6b3a" stroke-width="20" stroke-dasharray="3 7" opacity="0.55"/>
+
+        <!-- ZONE 3: fodder + field crops (NW + W) -->
+        <rect x="90" y="80" width="220" height="380" fill="#d8c98a" opacity="0.45"/>
+        <text x="200" y="120" text-anchor="middle" font-family="Space Mono,monospace" font-size="15" fill="#5a4d23" font-weight="700">ZONE 3</text>
+        <text x="200" y="140" text-anchor="middle" font-family="Space Mono,monospace" font-size="12" fill="#5a4d23">Fodder · Pulses</text>
+        <text x="200" y="156" text-anchor="middle" font-family="Space Mono,monospace" font-size="12" fill="#5a4d23">Jowar · Sunflower</text>
+
+        <!-- ZONE 2: orchard -->
+        <rect x="320" y="80" width="360" height="250" fill="url(#orchard)"/>
+        <rect x="320" y="80" width="360" height="250" fill="#5d6b3a" opacity="0.10"/>
+        <text x="500" y="105" text-anchor="middle" font-family="Space Mono,monospace" font-size="15" fill="#3c4622" font-weight="700">ZONE 2 · FRUIT ORCHARD</text>
+
+        <!-- food forest strip -->
+        <rect x="90" y="470" width="220" height="120" fill="url(#forest)"/>
+        <rect x="90" y="470" width="220" height="120" fill="#3a5a40" opacity="0.10"/>
+        <text x="200" y="535" text-anchor="middle" font-family="Space Mono,monospace" font-size="12" fill="#264033" font-weight="700">FOOD FOREST</text>
+
+        <!-- POND (low NE corner) -->
+        <path d="M710 95 q60 -10 120 15 q35 35 25 95 q-15 60 -85 70 q-70 5 -90 -55 q-15 -75 30 -120 z" fill="#2f6f72" opacity="0.85"/>
+        <path d="M710 95 q60 -10 120 15 q35 35 25 95 q-15 60 -85 70 q-70 5 -90 -55 q-15 -75 30 -120 z" fill="none" stroke="#1d4a4d" stroke-width="2"/>
+        <text x="770" y="185" text-anchor="middle" font-family="Space Mono,monospace" font-size="13" fill="#fff" font-weight="700">FARM POND</text>
+        <text x="770" y="203" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#dff">ducks · ~1,200 m³</text>
+
+        <!-- LIVESTOCK (E, leeward) -->
+        <rect x="700" y="350" width="170" height="150" fill="#a8482a" opacity="0.18"/>
+        <rect x="715" y="365" width="90" height="55" fill="#8a6a4a" opacity="0.6"/>
+        <text x="785" y="410" text-anchor="middle" font-family="Space Mono,monospace" font-size="12" fill="#6e3320" font-weight="700">COW SHED</text>
+        <text x="785" y="426" text-anchor="middle" font-family="Space Mono,monospace" font-size="10.5" fill="#6e3320">biogas · compost</text>
+
+        <!-- KITCHEN GARDEN (zone 1, around house) -->
+        <rect x="330" y="345" width="300" height="90" fill="#7a8a4a" opacity="0.4"/>
+        <text x="480" y="370" text-anchor="middle" font-family="Space Mono,monospace" font-size="12" fill="#3c4622" font-weight="700">ZONE 1 · KITCHEN GARDEN + HERBS</text>
+
+        <!-- HOUSE + courtyard -->
+        <rect x="360" y="455" width="220" height="170" fill="#e8dcc0" stroke="#241f1c" stroke-width="2"/>
+        <rect x="430" y="510" width="80" height="60" fill="none" stroke="#241f1c" stroke-width="1.5"/>
+        <text x="470" y="544" text-anchor="middle" font-family="Space Mono,monospace" font-size="9.5" fill="#241f1c">court</text>
+        <text x="470" y="478" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="14" fill="#241f1c" font-weight="800">FARMHOUSE</text>
+        <text x="470" y="612" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="#241f1c">Zone 0</text>
+
+        <!-- POOL + recreation (W of house) -->
+        <rect x="150" y="610" width="180" height="90" fill="#bcae90" opacity="0.5"/>
+        <rect x="165" y="625" width="55" height="32" rx="4" fill="#2f6f72" opacity="0.85"/>
+        <text x="192" y="645" text-anchor="middle" font-family="Space Mono,monospace" font-size="8.5" fill="#fff">plunge</text>
+        <circle cx="270" cy="640" r="16" fill="none" stroke="#5d6b3a" stroke-width="2"/>
+        <text x="270" y="643" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#3c4622">yoga</text>
+        <text x="240" y="690" text-anchor="middle" font-family="Space Mono,monospace" font-size="10.5" fill="#4a4030" font-weight="700">RECREATION</text>
+
+        <!-- open lawn south of house -->
+        <rect x="600" y="540" width="150" height="90" fill="#8aa05a" opacity="0.30"/>
+        <text x="675" y="590" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#3c4622" font-weight="700">OPEN LAWN</text>
+
+        <!-- SOLAR array (open south strip) -->
+        <rect x="610" y="650" width="230" height="50" fill="url(#solar)"/>
+        <text x="725" y="680" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#fff" font-weight="700">SOLAR ARRAY</text>
+
+        <!-- borewell marker -->
+        <circle cx="600" cy="520" r="9" fill="#fff" stroke="#1d4a4d" stroke-width="2.5"/>
+        <circle cx="600" cy="520" r="3" fill="#1d4a4d"/>
+        <text x="600" y="500" text-anchor="middle" font-family="Space Mono,monospace" font-size="9.5" fill="#1d4a4d">borewell</text>
+
+        <!-- swales (contour, dashed) -->
+        <path d="M95 250 Q300 230 520 250 T900 270" fill="none" stroke="#2f6f72" stroke-width="2" stroke-dasharray="9 6" opacity="0.7"/>
+        <path d="M95 330 Q300 312 520 332 T900 350" fill="none" stroke="#2f6f72" stroke-width="2" stroke-dasharray="9 6" opacity="0.55"/>
+        <text x="120" y="244" font-family="Space Mono,monospace" font-size="9.5" fill="#1d4a4d">swale (on contour)</text>
+
+        <!-- walking trail loop (dotted) -->
+        <path d="M340 200 Q210 300 260 450 Q330 560 470 640 Q650 600 700 470 Q760 330 660 230 Q500 150 340 200 Z" fill="none" stroke="#7a5a3a" stroke-width="2" stroke-dasharray="2 7" opacity="0.7"/>
+
+        <!-- recharge pits -->
+        <g fill="none" stroke="#1d4a4d" stroke-width="1.5">
+          <circle cx="680" cy="240" r="5"/><circle cx="640" cy="120" r="5"/><circle cx="610" cy="455" r="5"/>
+        </g>
+
+        <!-- gate / road access (south) -->
+        <rect x="455" y="708" width="60" height="6" fill="#241f1c"/>
+        <text x="485" y="735" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" fill="#241f1c" font-weight="700">▼ GATE / ROAD ACCESS</text>
+
+        <!-- north arrow -->
+        <g transform="translate(905,95)">
+          <polygon points="0,-28 9,12 0,3 -9,12" fill="#241f1c"/>
+          <text x="0" y="30" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="15" font-weight="800" fill="#241f1c">N</text>
+        </g>
+
+        <!-- scale bar (approx) -->
+        <g transform="translate(75,725)">
+          <rect x="0" y="0" width="63" height="7" fill="#241f1c"/>
+          <rect x="63" y="0" width="63" height="7" fill="#fbf9f3" stroke="#241f1c" stroke-width="1"/>
+          <text x="0" y="22" font-family="Space Mono,monospace" font-size="10" fill="#241f1c">0</text>
+          <text x="120" y="22" font-family="Space Mono,monospace" font-size="10" fill="#241f1c">~20 m</text>
+        </g>
+
+        <!-- summer sun path note (W) -->
+        <text x="70" y="640" font-family="Space Mono,monospace" font-size="10" fill="#a8482a" transform="rotate(-90 70 640)">◀ harsh W afternoon sun — shade trees</text>
+      </svg>
+      <div class="drawcap">FIG. 1 — Schematic zoning concept. Exact placement must follow an on-site survey of slope/contour, prevailing wind and the actual plot shape. Pond + swales assume the land falls gently toward the NE corner; confirm with a simple A-frame contour walk before excavation.</div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Land allocation across 3.5 acres (≈ 14,160 m²)</caption>
+        <thead><tr><th>Zone</th><th>Use</th><th>Approx. area</th><th>Why here</th></tr></thead>
+        <tbody>
+          <tr><td><span class="lg" style="background:#e8dcc0"></span>Zone 0</td><td>Farmhouse, courtyard, plunge pool, sit-outs</td><td class="num">~0.25 ac</td><td>Centre-south; long axis E–W for sun control</td></tr>
+          <tr><td><span class="lg" style="background:#7a8a4a"></span>Zone 1</td><td>Kitchen garden, herb spiral, nursery</td><td class="num">~0.20 ac</td><td>Arm's reach of the kitchen — picked daily</td></tr>
+          <tr><td><span class="lg" style="background:#5d6b3a"></span>Zone 2</td><td>Fruit orchard + food forest + livestock</td><td class="num">~1.30 ac</td><td>Visited weekly; shed downwind, near manure use</td></tr>
+          <tr><td><span class="lg" style="background:#d8c98a"></span>Zone 3</td><td>Fodder, pulses, millets, oilseeds</td><td class="num">~1.00 ac</td><td>Seasonal, rain-fed; bulk land, less attention</td></tr>
+          <tr><td><span class="lg" style="background:#2f6f72"></span>Zone 4/5</td><td>Pond, swales, bio-fence, wild edge, trail</td><td class="num">~0.55 ac</td><td>Water + biodiversity; least managed, most resilient</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mono" style="font-size:13px;color:var(--ink-soft)">Leave ~0.2 ac unallocated as flex/expansion + paths. Never plan a farm to 100% — the slack is where next year's good idea goes.</p>
+  </div>
+</section>
+
+<!-- ================= 2. FARMHOUSE ================= -->
+<section id="house">
+  <div class="wrap">
+    <div class="secnum">02 / CLIMATE-RESPONSIVE FARMHOUSE</div>
+    <h2>A courtyard house that breathes</h2>
+    <p class="standfirst">The Deccan already solved this problem centuries ago: the <em>wada</em> / courtyard house. Thick earthen walls store the night's coolness, a central court pulls hot air up and out, and deep verandas keep every wall in shade. We're rebuilding that logic with modern, low-cost materials — and a plan that grows wing by wing without ever knocking anything down.</p>
+
+    <h3>Phased floor plan — grow around the courtyard</h3>
+    <p>The courtyard is the trick that makes phasing painless. You build the core (north sleeping wing + south living wing) first, around a fixed central court. Each later phase simply adds a wing onto the veranda spine — no demolition, no re-roofing, no disruption to people already living there.</p>
+
+    <div class="drawing">
+      <svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phased courtyard floor plan">
+        <rect x="0" y="0" width="1000" height="620" fill="#fbf9f3"/>
+
+        <!-- overall veranda spine ring -->
+        <rect x="250" y="150" width="500" height="360" fill="#efe7d4" stroke="#241f1c" stroke-width="2"/>
+        <!-- courtyard -->
+        <rect x="410" y="250" width="180" height="160" fill="#dfeede" stroke="#241f1c" stroke-width="2"/>
+        <circle cx="500" cy="330" r="26" fill="#5d6b3a" opacity="0.55"/>
+        <text x="500" y="333" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="#fff">tree +</text>
+        <text x="500" y="346" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#fff">water</text>
+        <text x="500" y="235" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="13" font-weight="800" fill="#264033">COURTYARD</text>
+        <text x="500" y="430" text-anchor="middle" font-family="Space Mono,monospace" font-size="9.5" fill="#264033">6.5 × 6.5 m · open to sky</text>
+
+        <!-- veranda label -->
+        <text x="500" y="200" text-anchor="middle" font-family="Space Mono,monospace" font-size="9.5" fill="#6a5d44">veranda spine 2.1 m — wraps all 4 sides</text>
+
+        <!-- NORTH wing (top) — Phase 1 bedrooms -->
+        <rect x="250" y="150" width="220" height="80" fill="#3a5a40" opacity="0.22" stroke="#241f1c"/>
+        <text x="360" y="183" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="12" font-weight="600">Master Bed</text>
+        <text x="360" y="200" text-anchor="middle" font-family="Space Mono,monospace" font-size="9.5">3.6 × 4.2 m</text>
+        <rect x="530" y="150" width="220" height="80" fill="#3a5a40" opacity="0.22" stroke="#241f1c"/>
+        <text x="640" y="183" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="12" font-weight="600">Son's Room</text>
+        <text x="640" y="200" text-anchor="middle" font-family="Space Mono,monospace" font-size="9.5">3.3 × 3.6 m</text>
+
+        <!-- SOUTH wing (bottom) — Phase 1 living -->
+        <rect x="250" y="430" width="500" height="80" fill="#3a5a40" opacity="0.22" stroke="#241f1c"/>
+        <text x="500" y="465" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="12" font-weight="600">Living + Dining</text>
+        <text x="500" y="482" text-anchor="middle" font-family="Space Mono,monospace" font-size="9.5">4.2 × 6.0 m → opens to deep front sit-out</text>
+
+        <!-- WEST wing — Phase 2 kitchen/service -->
+        <rect x="250" y="230" width="160" height="200" fill="#2f6f72" opacity="0.20" stroke="#241f1c"/>
+        <text x="330" y="300" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="12" font-weight="600">Kitchen</text>
+        <text x="330" y="317" text-anchor="middle" font-family="Space Mono,monospace" font-size="9.5">3.0 × 3.9 m</text>
+        <text x="330" y="350" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="11" font-weight="600">Utility / Store</text>
+        <text x="330" y="366" text-anchor="middle" font-family="Space Mono,monospace" font-size="9">2.4 × 3.0 m</text>
+
+        <!-- EAST wing — Phase 2 parents -->
+        <rect x="590" y="230" width="160" height="200" fill="#2f6f72" opacity="0.20" stroke="#241f1c"/>
+        <text x="670" y="295" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="12" font-weight="600">Parents' Room</text>
+        <text x="670" y="312" text-anchor="middle" font-family="Space Mono,monospace" font-size="9.5">3.6 × 3.9 m</text>
+        <text x="670" y="345" text-anchor="middle" font-family="Space Mono,monospace" font-size="9">+ toilet · pooja (ground, step-free)</text>
+
+        <!-- deep front sit-out (south) -->
+        <rect x="300" y="510" width="400" height="46" fill="#c8932b" opacity="0.30" stroke="#241f1c" stroke-dasharray="4 4"/>
+        <text x="500" y="538" text-anchor="middle" font-family="Space Mono,monospace" font-size="10.5" fill="#5a4310" font-weight="700">DEEP SHADED SIT-OUT + PERGOLA (3 m)</text>
+
+        <!-- Phase 3 guest block (detached, near entry) -->
+        <rect x="770" y="430" width="170" height="80" fill="#c8932b" opacity="0.32" stroke="#241f1c"/>
+        <text x="855" y="462" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="11" font-weight="600">Guest Rooms ×2</text>
+        <text x="855" y="478" text-anchor="middle" font-family="Space Mono,monospace" font-size="9">Phase 3 · or 1st floor</text>
+        <!-- Phase 3 sister suite (NE upper hint) -->
+        <rect x="770" y="150" width="170" height="80" fill="#c8932b" opacity="0.32" stroke="#241f1c"/>
+        <text x="855" y="182" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="11" font-weight="600">Sister + BIL</text>
+        <text x="855" y="198" text-anchor="middle" font-family="Space Mono,monospace" font-size="9">+ child · Phase 3</text>
+
+        <!-- cross ventilation arrows -->
+        <g stroke="#2f6f72" stroke-width="2.5" fill="none" opacity="0.8">
+          <path d="M170 330 H245" marker-end="url(#av)"/>
+          <path d="M755 330 H830" marker-end="url(#av)"/>
+        </g>
+        <defs><marker id="av" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#2f6f72"/></marker></defs>
+        <text x="150" y="318" font-family="Space Mono,monospace" font-size="9" fill="#1d4a4d">cross-vent</text>
+        <text x="835" y="318" font-family="Space Mono,monospace" font-size="9" fill="#1d4a4d">cross-vent</text>
+
+        <!-- west shade trees -->
+        <g fill="#5d6b3a" opacity="0.5"><circle cx="120" cy="250" r="18"/><circle cx="120" cy="410" r="18"/></g>
+        <text x="120" y="470" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#3c4622">W shade trees</text>
+
+        <!-- north arrow -->
+        <g transform="translate(60,80)"><polygon points="0,-24 8,10 0,2 -8,10" fill="#241f1c"/><text x="0" y="28" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="13" font-weight="800">N</text></g>
+
+        <!-- phase legend -->
+        <g transform="translate(250,40)" font-family="Space Mono,monospace" font-size="11">
+          <rect x="0" y="0" width="14" height="14" fill="#3a5a40" opacity="0.5"/><text x="20" y="11">Phase 1 — core (sleep + live)</text>
+          <rect x="240" y="0" width="14" height="14" fill="#2f6f72" opacity="0.45"/><text x="260" y="11">Phase 2 — kitchen + elders</text>
+          <rect x="470" y="0" width="14" height="14" fill="#c8932b" opacity="0.55"/><text x="490" y="11">Phase 3 — guests + family</text>
+        </g>
+      </svg>
+      <div class="drawcap">FIG. 2 — Courtyard floor plan, colour-coded by build phase. Core ≈ 80–85 m² (~870 sq ft). Fully built ≈ 165–185 m² (~1,800–2,000 sq ft) plus verandas + courtyard. A first floor over the north wing is an alternative to the detached guest block (stack ventilation bonus).</div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3>Room schedule (8 people)</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Room</th><th>Size</th><th>For</th></tr></thead>
+            <tbody>
+              <tr><td>Master bedroom</td><td class="num">3.6×4.2</td><td>You + wife</td></tr>
+              <tr><td>Son's room</td><td class="num">3.3×3.6</td><td>Son</td></tr>
+              <tr><td>Parents' room</td><td class="num">3.6×3.9</td><td>Parents (step-free, near toilet)</td></tr>
+              <tr><td>Family suite</td><td class="num">3.6×3.9</td><td>Sister + BIL + child</td></tr>
+              <tr><td>Living + dining</td><td class="num">4.2×6.0</td><td>All 8 + guests</td></tr>
+              <tr><td>Kitchen + utility</td><td class="num">3.0×3.9</td><td>Indoor; outdoor kitchen for summer</td></tr>
+              <tr><td>Guest rooms ×2</td><td class="num">3.3×3.6</td><td>Visitors / future / let-out</td></tr>
+              <tr><td>Courtyard</td><td class="num">6.5×6.5</td><td>The cooling engine + heart</td></tr>
+              <tr><td>Veranda spine</td><td class="num">2.1 wide</td><td>Shaded circulation, all sides</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Materials — and the regur problem</h3>
+        <div class="callout warn"><span class="lab">⚠ Black cotton soil</span>Regur is <strong>expansive clay</strong>: it swells when wet and shrinks/cracks when dry, which destroys ordinary foundations and is poor for earth blocks. Do <em>not</em> skip a soil test. Budget for one of: a stiff plinth beam + footings resting below the active zone, an under-reamed pile foundation, or replacing 0.6–1 m of soil under footings with murram/granular fill. This is the single most important line item in the whole house.</div>
+        <ul>
+          <li><strong>Foundation &amp; plinth:</strong> local <em>basalt/granite stone</em> — cheap and abundant in the Deccan, and ideal for raising the house above cracking soil.</li>
+          <li><strong>Walls:</strong> <em>CSEB (compressed stabilised earth blocks)</em> made from imported murram/red soil (not the regur) — high thermal mass, low cost, low embodied carbon. Or local burnt brick. Wall thickness 230–290 mm.</li>
+          <li><strong>Plaster:</strong> <em>lime plaster</em> — breathable, repairable, keeps walls dry and cool. Avoid sealing thick walls in cement.</li>
+          <li><strong>Roof:</strong> <em>filler-slab</em> RCC (Mangalore-tile/clay-pot fillers cut concrete &amp; weight &amp; heat) <em>or</em> sloped clay-tile roof on a truss. Finish flat roofs with a <strong>cool roof</strong> (white china-mosaic / lime-based reflective coat) or a thin terrace garden.</li>
+          <li><strong>Openings:</strong> <em>jaali</em> (perforated screens) on the west and at high level for stack ventilation; smaller windows W/E, generous N + courtyard-facing.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Passive cooling stack — how it stays cool at 45 °C without AC</h3>
+    <div class="grid3">
+      <div class="card"><h4>① Mass + night flush</h4><p>Thick earth/stone walls soak up daytime heat slowly. Open everything at night to flush stored heat; shut up by ~9 AM to trap the coolness for the day.</p></div>
+      <div class="card"><h4>② Courtyard stack effect</h4><p>The open court heats, rises and escapes, drawing cooler shaded-veranda air through every room. A small tree + water bowl adds evaporative cooling.</p></div>
+      <div class="card"><h4>③ Total shade</h4><p>2.1 m verandas + 3 m sit-out + pergolas keep direct sun off every wall. Deciduous/shade trees on the brutal west and east close the gaps.</p></div>
+      <div class="card"><h4>④ Cross ventilation</h4><p>Every room has openings on two sides — one to the court, one outward — so air always has a path through. High ceilings (3.3–3.6 m) let hot air pool above head height.</p></div>
+      <div class="card"><h4>⑤ Cool roof + insulation</h4><p>Reflective white roof or filler-slab cuts the biggest heat gain. Optional roof-garden or earth-berm on the west wall adds a thermal buffer.</p></div>
+      <div class="card"><h4>⑥ Rain &amp; monsoon</h4><p>Wide eaves + verandas keep driving rain off walls. A retractable/polycarbonate panel covers part of the court in the 3 wet months without losing the chimney effect.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. OUTDOOR ================= -->
+<section id="outdoor">
+  <div class="wrap">
+    <div class="secnum">03 / OUTDOOR MASTER PLAN</div>
+    <h2>The yard, designed for evenings and shade</h2>
+    <p class="standfirst">Cluster the social and play features near the house in the shade belt; push the contemplative and wild ones toward the pond and trail. In this heat, almost all outdoor life happens after 5 PM — so design for dusk.</p>
+    <div class="tablewrap">
+      <table>
+        <caption>Outdoor features — placement &amp; notes</caption>
+        <thead><tr><th>Feature</th><th>Where</th><th>Phase</th><th>Note for this climate</th></tr></thead>
+        <tbody>
+          <tr><td>Plunge pool (recirculating)</td><td>Shaded W of house</td><td><span class="chip p3">P3</span></td><td><strong>Small + recirculating only.</strong> 4×3×1.3 m ≈ 15–18 m³, sand-filter + cover to cut evaporation. A big fresh-fill pool is indefensible in a drought district.</td></tr>
+          <tr><td>Children's play area</td><td>Visible from kitchen/court</td><td><span class="chip p2">P2</span></td><td>Soft ground under a big shade tree; natural play (sand, climbing logs) over hot metal equipment.</td></tr>
+          <tr><td>Family gathering area</td><td>Front sit-out + lawn edge</td><td><span class="chip p1">P1</span></td><td>The pergola sit-out doubles as this from day one.</td></tr>
+          <tr><td>Barbecue / fire pit</td><td>Edge of lawn, downwind</td><td><span class="chip p3">P3</span></td><td>Stone-ring pit; keep clear of fodder/dry-grass; for cool evenings &amp; winter.</td></tr>
+          <tr><td>Walking trail</td><td>Loop through orchard→pond→fields</td><td><span class="chip p2">P2</span></td><td>Mulched/murram path, tree-shaded; doubles as the daily farm-inspection route.</td></tr>
+          <tr><td>Meditation / yoga zone</td><td>Quiet NE near pond</td><td><span class="chip p3">P3</span></td><td>Raised timber/stone deck under trees; morning use before the heat.</td></tr>
+          <tr><td>Outdoor kitchen</td><td>Attached W of indoor kitchen</td><td><span class="chip p2">P2</span></td><td>Keeps cooking heat &amp; smoke out of the house in summer; runs on biogas.</td></tr>
+          <tr><td>Gazebo / pergola</td><td>Pond edge + over sit-out</td><td><span class="chip p3">P3</span></td><td>Grow a vine (passionfruit/grape/gourd) over it for living shade.</td></tr>
+          <tr><td>Open lawn</td><td>S of house</td><td><span class="chip p2">P2</span></td><td>Keep it <em>small</em> — lawns are thirsty. Use hardy buffalo/Bermuda grass, not a manicured carpet.</td></tr>
+          <tr><td>Pond</td><td>Low NE corner</td><td><span class="chip p2">P2</span></td><td>Doubles as irrigation reserve, duck habitat, microclimate &amp; firefighting reserve.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. FOOD ================= -->
+<section id="food">
+  <div class="wrap">
+    <div class="secnum">04 / FOOD PRODUCTION</div>
+    <h2>Feeding eight, year-round</h2>
+    <p class="standfirst">The realistic target is to grow most of your vegetables, fruit, dairy, eggs and pulses, and buy in grains, oil and specialty items. That's a 50–70% grocery displacement at maturity — genuinely achievable here, water permitting.</p>
+
+    <h3>Vegetables — a year-round rotation</h3>
+    <p>Plan ~1,000–1,500 m² of intensive raised beds in Zone 1, on drip, heavily mulched. Stagger sowing so something is always cropping. A rough seasonal split for the Deccan:</p>
+    <div class="tablewrap">
+      <table>
+        <caption>Vegetable calendar — North Karnataka</caption>
+        <thead><tr><th>Season</th><th>Sow</th><th>Grow</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Kharif</strong> (Jun–Sep, monsoon)</td><td>Jun–Jul</td><td>Okra, brinjal, chilli, cluster bean, ridge/bottle/snake gourd, cowpea, amaranth, cucumber</td></tr>
+          <tr><td><strong>Rabi</strong> (Oct–Jan, cool)</td><td>Oct–Nov</td><td>Tomato, onion, garlic, cabbage, cauliflower, carrot, beetroot, radish, palak, methi, peas, coriander</td></tr>
+          <tr><td><strong>Summer</strong> (Feb–May, hot)</td><td>Feb</td><td>Heat-tolerant only: cluster bean, cowpea, gourds, pumpkin, amaranth, okra, watermelon, snake gourd — under shade-net + mulch</td></tr>
+          <tr><td><strong>Perennial</strong></td><td>once</td><td>Drumstick (moringa), curry leaf, papaya, banana, agathi, chow-chow, perennial chilli — backbone of the kitchen</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><span class="lab">Backbone tip</span>Plant <strong>moringa (drumstick)</strong> generously — it's drought-proof, crops leaves + pods almost year-round, fixes the "summer vegetable gap", and feeds livestock. It is the single highest-return plant for a semi-arid family farm.</div>
+
+    <h3>Fruit trees &amp; food forest</h3>
+    <p>Sized for a family, not a commercial monoculture. The list is ordered by drought-hardiness — the hardy ones anchor the orchard; the thirsty ones (coconut, banana) are <strong>rationed to the pond/greywater edge only.</strong></p>
+    <div class="tablewrap">
+      <table>
+        <caption>Fruit plan — counts, spacing, water, harvest</caption>
+        <thead><tr><th>Tree</th><th>Qty</th><th>Spacing</th><th>Water need</th><th>Harvest window</th></tr></thead>
+        <tbody>
+          <tr><td>Pomegranate <span class="mono" style="color:var(--olive)">★ ideal</span></td><td class="num">6</td><td class="num">4×4 m</td><td>Low</td><td>Jan–Mar (bahar-timed)</td></tr>
+          <tr><td>Custard apple (sitaphal) <span class="mono" style="color:var(--olive)">★</span></td><td class="num">5</td><td class="num">5×5 m</td><td>Very low</td><td>Aug–Nov</td></tr>
+          <tr><td>Amla <span class="mono" style="color:var(--olive)">★</span></td><td class="num">4</td><td class="num">8×8 m</td><td>Very low</td><td>Nov–Feb</td></tr>
+          <tr><td>Guava</td><td class="num">4</td><td class="num">6×6 m</td><td>Low–med</td><td>Aug–Oct &amp; Jan–Mar</td></tr>
+          <tr><td>Lemon / lime</td><td class="num">4</td><td class="num">5×5 m</td><td>Medium</td><td>Year-round, peaks monsoon &amp; winter</td></tr>
+          <tr><td>Sapota (chikoo)</td><td class="num">3</td><td class="num">10×10 m</td><td>Medium</td><td>Dec–Mar (mostly year-round)</td></tr>
+          <tr><td>Mango</td><td class="num">5</td><td class="num">10×10 m</td><td>Medium</td><td>Apr–Jun</td></tr>
+          <tr><td>Jackfruit</td><td class="num">2</td><td class="num">12×12 m</td><td>Med–high</td><td>Mar–Jun</td></tr>
+          <tr><td>Coconut <span class="mono" style="color:var(--rust)">thirsty</span></td><td class="num">6</td><td class="num">7.5×7.5 m</td><td>High</td><td>Year-round</td></tr>
+          <tr><td>Banana <span class="mono" style="color:var(--rust)">thirsty</span></td><td class="num">25–30</td><td class="num">2×2 m block</td><td>High</td><td>Year-round (staggered)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mono" style="font-size:13px;color:var(--ink-soft)">≈ 60 trees/plants total. Inter-plant young years with papaya, drumstick, pigeon-pea &amp; legumes for early yield + nitrogen + nurse shade. Drip everything; basin-mulch heavily.</p>
+
+    <h3>Herbs</h3>
+    <p>A herb spiral or a few beds beside the kitchen door cover all of these in &lt;30 m²:</p>
+    <ul>
+      <li><strong>Curry leaf</strong> — a small tree; plant 2, near the kitchen, crops for decades.</li>
+      <li><strong>Tulsi</strong> — perennial, self-seeds; 4–6 plants in court + garden.</li>
+      <li><strong>Mint</strong> — pot or moist greywater-fed bed (it spreads aggressively in open ground).</li>
+      <li><strong>Coriander</strong> — sow a fresh patch every 2–3 weeks, Oct–Feb mainly.</li>
+      <li><strong>Lemongrass</strong> — drought-hardy clumps; doubles as a border + mosquito deterrent.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 5. LIVESTOCK ================= -->
+<section id="livestock">
+  <div class="wrap">
+    <div class="secnum">05 / LIVESTOCK &amp; NUTRIENT CYCLE</div>
+    <h2>Animals close the loop</h2>
+    <p class="standfirst">The livestock here exist as much for dung, urine and biogas as for milk and eggs. Use <strong>indigenous breeds native to this region</strong> — they shrug off 45 °C heat and local diseases, and need far less than exotic crossbreds.</p>
+    <div class="grid2">
+      <div>
+        <div class="tablewrap">
+          <table>
+            <caption>Livestock unit</caption>
+            <thead><tr><th>Animal</th><th>No.</th><th>Breed (regional)</th><th>Yields</th></tr></thead>
+            <tbody>
+              <tr><td>Cows</td><td class="num">2–3</td><td>Deoni / Khillari (or Gir)</td><td>~12–18 L milk/day · dung · urine</td></tr>
+              <tr><td>Poultry</td><td class="num">15–20</td><td>Giriraja / country / Kadaknath</td><td>Eggs, meat, pest control, manure</td></tr>
+              <tr><td>Ducks (opt.)</td><td class="num">6–8</td><td>Local, at the pond</td><td>Eggs, slug/snail control</td></tr>
+              <tr><td>Goats (opt.)</td><td class="num">4–6</td><td>Osmanabadi</td><td>Milk, meat, hardy browsers</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The shed sits on the <strong>downwind east edge</strong>, sloped floor draining to a urine pit, close to fields so manure travels short distances.</p>
+      </div>
+      <div>
+        <h4>Supporting infrastructure</h4>
+        <ul>
+          <li><strong>Cow shed</strong> ~10×6 m, open sides, high tiled/thatch roof, slope-drained, raised on stone above flood/mud.</li>
+          <li><strong>Feed store</strong> — dry, rodent-proof; stocks for the long dry season.</li>
+          <li><strong>Biogas plant</strong> 2–3 m³ — needs ~25–30 kg dung/day (3 cows). Gives 1–2 cooking burners' worth of gas + nutrient-rich slurry.</li>
+          <li><strong>Compost + vermicompost</strong> — dung, bedding, crop residue → black gold for the beds.</li>
+          <li><strong>Urine collection</strong> — for natural-farming inputs (jeevamrutha, bio-pesticide). A genuinely valuable output, not waste.</li>
+          <li><strong>Fodder plot</strong> ~0.4 ac — super-napier (CO-5), lucerne, hedge lucerne, plus subabul/gliricidia loppings from the bio-fence.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><span class="lab">The loop</span>Dung + urine → biogas → slurry → compost → beds → fodder &amp; crops → animals. Each animal is a small fertiliser factory. This loop is what lets you stop buying chemical inputs entirely.</div>
+  </div>
+</section>
+
+<!-- ================= 6. WATER ================= -->
+<section id="water">
+  <div class="wrap">
+    <div class="secnum">06 / WATER SECURITY — THE BINDING CONSTRAINT</div>
+    <h2>Budget every drop, store the monsoon</h2>
+    <p class="standfirst">This is the section that decides whether the whole project succeeds. With ~650–700 mm of erratic rain and a drought every third year, the strategy is brutal and simple: <strong>cut demand hard, store the monsoon aggressively, recharge the borewell faster than you draw it.</strong></p>
+
+    <div class="callout warn"><span class="lab">⚠ Before you buy the land's water story</span>Confirm <strong>borewell yield and water quality</strong> first (North Karnataka groundwater can be hard / saline / fluoride-affected). A test bore + water lab report is non-negotiable before Phase 1. Your whole plan flexes around what the bore actually gives.</div>
+
+    <h3>Approximate water budget</h3>
+    <div class="tablewrap">
+      <table>
+        <caption>Demand — peak dry season (Mar–May) vs annual</caption>
+        <thead><tr><th>Use</th><th>Peak day</th><th>≈ Annual</th></tr></thead>
+        <tbody>
+          <tr><td>Domestic (8 people @ ~100 L)</td><td class="num">800 L</td><td class="num">~290 m³</td></tr>
+          <tr><td>Livestock (cows + poultry)</td><td class="num">~400 L</td><td class="num">~145 m³</td></tr>
+          <tr><td>Kitchen garden + herbs (drip)</td><td class="num">~5,000 L</td><td class="num">~700 m³</td></tr>
+          <tr><td>Orchard + food forest (drip)</td><td class="num">~2,750 L</td><td class="num">~600 m³</td></tr>
+          <tr><td>Fodder plot (partial)</td><td class="num">~2,000 L</td><td class="num">~450 m³</td></tr>
+          <tr><td>Plunge pool top-up (recirc.)</td><td class="num">~150 L</td><td class="num">~35 m³</td></tr>
+          <tr><td><strong>Total</strong></td><td class="num"><strong>≈ 11 m³/day</strong></td><td class="num"><strong>≈ 2,200–2,500 m³/yr</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mono" style="font-size:13px;color:var(--ink-soft)">≈ 22–25 lakh litres/year. Drip + heavy mulch + drought-tolerant species + greywater reuse can cut this by 30–50% versus flood irrigation — that cut is the difference between resilience and running dry in April.</p>
+
+    <div class="grid2">
+      <div>
+        <h3>Supply &amp; storage</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Source</th><th>≈ Yield/yr</th></tr></thead>
+            <tbody>
+              <tr><td>Rooftop rainwater (house + sheds ~350 m²)</td><td class="num">~180 m³</td></tr>
+              <tr><td>Farm pond (1,200 m³, 1–2 monsoon fills, lined)</td><td class="num">~800–1,500 m³</td></tr>
+              <tr><td>Greywater reuse (~60% of domestic)</td><td class="num">~175 m³</td></tr>
+              <tr><td>Borewell (balance — keep ≤ recharge)</td><td class="num">balance</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>The recharge-first toolkit</h3>
+        <ul>
+          <li><strong>Swales</strong> on contour slow &amp; sink monsoon runoff across the slope.</li>
+          <li><strong>Recharge pits</strong> at every roof downpipe + around the pond + near the borewell.</li>
+          <li><strong>Farm pond</strong> — line it (pond liner/clay puddle) because regur cracks; site at the low point.</li>
+          <li><strong>Greywater → reed bed → irrigation</strong> for banana, coconut, fodder, lawn.</li>
+          <li><strong>Drip everywhere</strong> + thick mulch to kill evaporation losses (huge at 45 °C).</li>
+          <li><strong>Water budgeting</strong> — meter the bore; track draw vs recharge monthly; ration in drought years toward perennials + animals first, annual veg last.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout water"><span class="lab">Drought-year rule</span>In a failed-monsoon year, protect (in order): <strong>1)</strong> drinking + livestock, <strong>2)</strong> mature fruit trees (years of investment), <strong>3)</strong> the kitchen garden. Sacrifice lawn, pool top-up and fodder irrigation first. Decide this on paper now, calmly — not in April, in a panic.</div>
+  </div>
+</section>
+
+<!-- ================= 7. ENERGY ================= -->
+<section id="energy">
+  <div class="wrap">
+    <div class="secnum">07 / ENERGY INDEPENDENCE</div>
+    <h2>Sun is the one resource you have in surplus</h2>
+    <p class="standfirst">Yadgir gets ~5–5.5 sun-hours/day — superb for solar. Two separate systems: a grid-tied rooftop array for the house (claim the PM Surya Ghar subsidy), and a solar borewell pump (claim PM-KUSUM). Both schemes are live in 2026.</p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Solar sizing, cost &amp; subsidy (2026 indicative, INR)</caption>
+        <thead><tr><th>System</th><th>Size</th><th>Gross cost</th><th>Subsidy</th><th>Net cost</th><th>Phase</th></tr></thead>
+        <tbody>
+          <tr><td>Rooftop solar — starter (grid-tied)</td><td class="num">3 kW</td><td class="num">₹1.7–2.1 L</td><td class="num">up to ₹78,000<br><span class="mono" style="font-size:11px">PM Surya Ghar</span></td><td class="num">~₹1.0–1.3 L</td><td><span class="chip p1">P1</span></td></tr>
+          <tr><td>Rooftop upgrade + battery backup</td><td class="num">5 kW + 5 kWh</td><td class="num">₹4.5–6 L</td><td class="num">(subsidy caps at 3 kW)</td><td class="num">~₹3.7–5.2 L</td><td><span class="chip p3">P3</span></td></tr>
+          <tr><td>Solar borewell pump</td><td class="num">5 HP</td><td class="num">₹3.0–3.5 L</td><td class="num">~50–60%<br><span class="mono" style="font-size:11px">PM-KUSUM</span></td><td class="num">~₹1.2–1.6 L</td><td><span class="chip p2">P2</span></td></tr>
+          <tr><td>Solar water heater (ETC)</td><td class="num">200 LPD</td><td class="num">₹22–32 k</td><td class="num">—</td><td class="num">~₹22–32 k</td><td><span class="chip p2">P2</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h4>Load &amp; sizing logic</h4>
+        <p>An efficient 8-person farmhouse — lots of fans (your main "AC"), fridge, lights, pumps, maybe one AC for the elders in peak weeks — runs ~10–14 kWh/day. A <strong>3 kW</strong> array (~13 units/day) covers the average and earns the full subsidy; expand to <strong>5 kW + battery</strong> in Phase 3 for night backup and growth.</p>
+      </div>
+      <div>
+        <h4>Why two systems, not one</h4>
+        <p>The house array is <em>grid-tied</em> (cheapest, net-metered, subsidised) and the <em>pump</em> is a separate standalone solar unit under the farmer scheme. Keeping them apart means each claims its own subsidy and a fault in one never darkens the other.</p>
+        <p class="mono" style="font-size:13px;color:var(--ink-soft)">Subsidy amounts &amp; windows change — confirm current PM Surya Ghar &amp; PM-KUSUM (Karnataka) terms via an MNRE-empanelled vendor before ordering.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. BIO-FENCE ================= -->
+<section id="fence">
+  <div class="wrap">
+    <div class="secnum">08 / LIVING BOUNDARY</div>
+    <h2>A fence that feeds, shades and shelters</h2>
+    <p class="standfirst">A multi-layer living fence does five jobs a wire fence can't: windbreak, privacy, fodder, biodiversity and soil-building. Plant it <em>first</em> (Phase 1) — it takes the longest to mature, ~476 m of boundary to fill.</p>
+    <div class="tablewrap">
+      <table>
+        <caption>Bio-fence — three layers, outer to inner</caption>
+        <thead><tr><th>Layer</th><th>Species</th><th>Spacing</th><th>Job</th></tr></thead>
+        <tbody>
+          <tr><td>Outer barrier</td><td>Agave + thorny natives</td><td class="num">1 m</td><td>Animal/intruder barrier, zero water</td></tr>
+          <tr><td>Hedge / fodder</td><td>Gliricidia, Subabul, hedge lucerne</td><td class="num">0.5–1 m</td><td>Coppiced for fodder + green manure (N-fixing)</td></tr>
+          <tr><td>Canopy windbreak</td><td>Neem, Pongamia, Bamboo clumps</td><td class="num">Neem/Pongamia 6–8 m · bamboo 5 m</td><td>Tall windbreak, shade, timber, biopesticide (neem)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Windbreak</strong> on the hot/dry windward (W/SW) side first — cuts evaporation across the whole farm.</li>
+      <li><strong>Gliricidia &amp; subabul</strong> fix nitrogen and give cut-and-carry fodder + mulch all year — workhorses.</li>
+      <li><strong>Pongamia &amp; neem</strong> give shade, seed-oil, and natural pest control; bamboo gives a renewable building material.</li>
+      <li>Mix in native flowering species for pollinators (supports your future beekeeping + better fruit set).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 9. SYSTEMS ================= -->
+<section id="systems">
+  <div class="wrap">
+    <div class="secnum">09 / SUSTAINABILITY SYSTEMS</div>
+    <h2>Small systems that cut bills and waste</h2>
+    <p class="standfirst">Layer these in as you go — none are urgent, all compound. The theme: nothing leaves the farm as "waste".</p>
+    <div class="grid3">
+      <div class="card"><h4>Composting + vermicompost</h4><p>Crop residue, dung, kitchen scraps → fertiliser. Foundational; start Phase 2.</p></div>
+      <div class="card"><h4>Biogas</h4><p>Dung → cooking gas + slurry. Replaces LPG, saves ~₹8–12 k/yr.</p></div>
+      <div class="card"><h4>Food forest</h4><p>Layered perennial planting (canopy→root) that needs less water + work every year as it matures.</p></div>
+      <div class="card"><h4>Mushroom cultivation</h4><p>Oyster mushrooms on crop straw in a dark shed corner — high value, tiny footprint, fast cash.</p></div>
+      <div class="card"><h4>Beekeeping</h4><p>2–4 hives: honey + dramatically better fruit/veg pollination. Pairs with the flowering bio-fence.</p></div>
+      <div class="card"><h4>Natural farming</h4><p>Jeevamrutha, mulching, no-till on the field crops — drops input costs to near zero (ZBNF-style).</p></div>
+      <div class="card"><h4>Mulching</h4><p>The cheapest, highest-impact habit here — cuts irrigation, feeds soil, kills weeds. Mulch everything.</p></div>
+      <div class="card"><h4>Reed-bed greywater</h4><p>Bath/kitchen water → reed bed → irrigation. Closes the domestic water loop.</p></div>
+      <div class="card"><h4>Aquaponics / hydroponics</h4><p>Optional Phase 4 — water-efficient greens; treat as a hobby/experiment, not core food.</p></div>
+      <div class="card"><h4>Cool roof + earth berm</h4><p>Reflective roof + bermed west wall — passive comfort with zero running cost.</p></div>
+      <div class="card"><h4>Kitchen-waste management</h4><p>Scraps → compost/biogas/poultry. A simple 3-bin habit makes the whole loop work.</p></div>
+      <div class="card"><h4>Pond microclimate</h4><p>Water body + duck weed + edge planting cools the NE corner and buffers the dry air.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10. ROADMAP / MONEY ================= -->
+<section id="money">
+  <div class="wrap">
+    <div class="secnum">10 / PHASED ROADMAP, COST &amp; ROI</div>
+    <h2>Build it in four affordable phases</h2>
+    <p class="standfirst">The order is deliberate: <strong>water and the bio-fence come first</strong> (both take time to pay off), then food + animals, then comfort + recreation, then the closing-the-loop polish. All figures are indicative 2026 ranges for North Karnataka and exclude land cost — get local quotes.</p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Phase-by-phase plan</caption>
+        <thead><tr><th>Phase</th><th>Activities</th><th>Timeline</th><th>Est. cost (₹)</th><th>Expected savings / ROI</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="chip p1">Phase 1</span><br>Essentials</td>
+            <td>Borewell + test + sump/tank · basic rainwater harvesting · core farmhouse (~870 sq ft, courtyard) · 3 kW solar starter · kitchen garden + drip · plant the bio-fence · boundary, gate, access</td>
+            <td>Year 0–1</td>
+            <td class="num">₹18–25 L</td>
+            <td>Solar saves ₹30–50 k/yr; kitchen garden cuts veg bills within months; a roof over your heads. <em>ROI: lifestyle + 4–6 yr on solar.</em></td>
+          </tr>
+          <tr>
+            <td><span class="chip p2">Phase 2</span><br>Production</td>
+            <td>Fruit orchard + food forest + drip · farm pond (lined) · cow shed + 2 cows · compost + vermicompost + biogas · solar pump (PM-KUSUM) · outdoor kitchen</td>
+            <td>Year 1–2</td>
+            <td class="num">₹8–13 L</td>
+            <td>Milk/dairy ₹1–1.5 L/yr value; biogas replaces LPG; pump kills diesel/grid pumping cost. <em>ROI: 4–7 yr.</em></td>
+          </tr>
+          <tr>
+            <td><span class="chip p3">Phase 3</span><br>Comfort</td>
+            <td>Solar upgrade 5 kW + battery · plunge pool (recirc.) · guest + family wings · recreation (gazebo, fire pit, yoga deck, play area, small lawn) · food-forest maturing</td>
+            <td>Year 2–4</td>
+            <td class="num">₹15–27 L</td>
+            <td>Fruit income/savings ramp as trees fruit (₹1–1.5 L/yr); guest rooms can be let out. <em>ROI: 5–8 yr + wellbeing.</em></td>
+          </tr>
+          <tr>
+            <td><span class="chip p4">Phase 4</span><br>Closing loops</td>
+            <td>Reed-bed greywater · beekeeping · mushrooms · aquaponics trial · water-budget metering/automation · contingency &amp; polish</td>
+            <td>Year 4–5+</td>
+            <td class="num">₹3–6 L</td>
+            <td>Honey, mushrooms, input savings; full water/nutrient self-reliance. <em>ROI: high % on small spends.</em></td>
+          </tr>
+          <tr style="background:var(--ink);color:var(--paper)">
+            <td><strong>Total</strong></td>
+            <td>Complete self-sustaining ecosystem</td>
+            <td>~5 years</td>
+            <td class="num"><strong>₹44–71 L</strong></td>
+            <td>At maturity: ~50–70% grocery displacement (₹1.5–2.5 L/yr value) + slashed power/fuel bills + appreciating, productive land.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5-year development roadmap at a glance</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Year</th><th>Headline</th><th>Living on-site?</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0–1</td><td>Water + core house + bio-fence + solar starter + kitchen garden</td><td>Move in toward end of Y1</td></tr>
+          <tr><td class="num">1–2</td><td>Orchard + pond + cows + compost/biogas + solar pump</td><td>Yes — farm starts feeding you</td></tr>
+          <tr><td class="num">2–3</td><td>House wings (elders, family), full solar + battery, recreation begins</td><td>Whole family in</td></tr>
+          <tr><td class="num">3–4</td><td>Pool, gazebo, yoga deck, food forest fruiting, guest rooms</td><td>Comfortable + social</td></tr>
+          <tr><td class="num">4–5</td><td>Greywater, bees, mushrooms, automation — loops closed</td><td>Self-sustaining steady state</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn"><span class="lab">Sequencing rule</span>If money is tight, <strong>never cut Phase 1 water or the bio-fence</strong> to fund a bigger house. A grand house on a dry plot fails; a modest house on a well-watered, tree-sheltered plot thrives and grows. Spend on the slow things first.</div>
+  </div>
+</section>
+
+<!-- ================= 11. SCORE ================= -->
+<section id="score">
+  <div class="wrap">
+    <div class="secnum">11 / SUSTAINABILITY SCORECARD</div>
+    <h2>Honest scoring</h2>
+    <p class="standfirst">Where this design is strong, and where the district itself sets a ceiling.</p>
+    <div class="score">
+      <div class="row"><div class="lbl">Energy self-reliance</div><div class="track"><div class="fill" style="width:90%;background:var(--ochre)"></div></div><div class="pct">9.0</div></div>
+      <div class="row"><div class="lbl">Thermal comfort (passive)</div><div class="track"><div class="fill" style="width:90%"></div></div><div class="pct">9.0</div></div>
+      <div class="row"><div class="lbl">Waste / nutrient cycling</div><div class="track"><div class="fill" style="width:90%;background:var(--crop)"></div></div><div class="pct">9.0</div></div>
+      <div class="row"><div class="lbl">Food self-reliance</div><div class="track"><div class="fill" style="width:80%;background:var(--olive)"></div></div><div class="pct">8.0</div></div>
+      <div class="row"><div class="lbl">Biodiversity</div><div class="track"><div class="fill" style="width:80%;background:var(--olive)"></div></div><div class="pct">8.0</div></div>
+      <div class="row"><div class="lbl">Economic resilience</div><div class="track"><div class="fill" style="width:80%;background:var(--olive)"></div></div><div class="pct">8.0</div></div>
+      <div class="row"><div class="lbl">Water resilience</div><div class="track"><div class="fill" style="width:65%;background:var(--water)"></div></div><div class="pct">6.5</div></div>
+    </div>
+    <p><strong>Composite ≈ 82 / 100 — “Highly sustainable, water-limited.”</strong> Energy, comfort and nutrient cycling are genuinely excellent here. Water is the honest weak point — not because the design is poor, but because Yadgir is a drought-prone district. Every point of water resilience is earned through demand-cutting and recharge, and a failed-monsoon year will always be tight. Plan, and score, accordingly.</p>
+  </div>
+</section>
+
+<!-- ================= 12. MISTAKES ================= -->
+<section id="pitfalls">
+  <div class="wrap">
+    <div class="secnum">12 / COMMON MISTAKES TO AVOID</div>
+    <h2>The ways farms like this fail</h2>
+    <div class="grid2">
+      <ul>
+        <li><strong>Building on regur without a soil test</strong> — cracked walls within a few monsoons. Test first, found properly.</li>
+        <li><strong>Over-sizing the pool and lawn</strong> — thirsty status symbols that become liabilities in a drought year.</li>
+        <li><strong>Planting coconut/banana everywhere</strong> — they'll bleed your water table dry. Ration to greywater/pond edge.</li>
+        <li><strong>Skipping the windbreak</strong> — without it, hot dry wind evaporates your irrigation across the whole farm.</li>
+        <li><strong>Not testing borewell yield + quality first</strong> — the entire plan depends on this number.</li>
+        <li><strong>Over-capitalising the house in Phase 1</strong> — starves the slow, foundational systems.</li>
+      </ul>
+      <ul>
+        <li><strong>Monoculture</strong> — one pest or price crash and you're wiped out. Diversity is the insurance.</li>
+        <li><strong>Wrong house orientation</strong> — long walls facing E/W bake the house; keep the long axis E–W.</li>
+        <li><strong>No drought-year plan</strong> — decide your water-rationing priorities now, on paper, calmly.</li>
+        <li><strong>Cement-sealing earth/lime walls</strong> — traps moisture, defeats the breathing wall.</li>
+        <li><strong>Buying exotic crossbred cows</strong> — they suffer in 45 °C and cost more; native breeds win here.</li>
+        <li><strong>Flood irrigation</strong> — wastes the one resource you can't spare. Drip + mulch, always.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 13. MAINTENANCE ================= -->
+<section id="maintenance">
+  <div class="wrap">
+    <div class="secnum">13 / MAINTENANCE RHYTHM</div>
+    <h2>What keeping it alive actually takes</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Cadence</th><th>Tasks</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Daily</strong></td><td>Milk + feed + water animals; collect eggs; harvest; check drip is running; feed biogas; kitchen-waste sorting</td></tr>
+          <tr><td><strong>Weekly</strong></td><td>Turn compost; sow the next veg succession; weed/mulch beds; walk the trail to inspect trees + fence; clean solar panels (dust is heavy here)</td></tr>
+          <tr><td><strong>Monthly</strong></td><td>Read the water meter (draw vs recharge); prune/coppice gliricidia for fodder; service pump; check pond level + liner</td></tr>
+          <tr><td><strong>Seasonal</strong></td><td>Pre-monsoon: clear swales, recharge pits, gutters, cool-roof touch-up. Post-monsoon: orchard pruning, pond de-silt. Summer: shade-net beds, deep-mulch, ration water</td></tr>
+          <tr><td><strong>Annual</strong></td><td>Lime-plaster patching; battery + inverter check; soil-health test; review the water budget &amp; the next phase's spend</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mono" style="font-size:13px;color:var(--ink-soft)">Designed-in low maintenance: perennials over annuals, native breeds over exotic, passive cooling over machines, mulch over weeding, drip over channels. The farm should get <em>easier</em> as the food forest matures, not harder.</p>
+  </div>
+</section>
+
+<!-- ================= 14. LONG TERM ================= -->
+<section id="future">
+  <div class="wrap">
+    <div class="secnum">14 / LONG-TERM &amp; GENERATIONAL STRATEGY</div>
+    <h2>More valuable every year</h2>
+    <p class="standfirst">The whole design is biased toward things that appreciate: soil, trees, water table, and a house that can keep growing.</p>
+    <div class="grid2">
+      <div>
+        <h4>What compounds</h4>
+        <ul>
+          <li><strong>Soil</strong> — composting, mulching and natural farming build topsoil yearly; fertility (and land value) rises.</li>
+          <li><strong>Trees</strong> — the food forest yields more for less water/work each year for decades.</li>
+          <li><strong>Water table</strong> — recharge-first means the borewell recovers over years instead of declining.</li>
+          <li><strong>The house</strong> — the courtyard plan keeps absorbing new wings/a first floor as the family grows or splits.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>For the next generation</h4>
+        <ul>
+          <li><strong>Document everything</strong> — a simple farm logbook (what's planted where, water data, what worked) is the real inheritance.</li>
+          <li><strong>Optional income</strong> — farm-stay/agritourism in the guest rooms; surplus fruit/dairy via an FPO; honey + mushrooms.</li>
+          <li><strong>Modular expansion</strong> — extra plots, a second courtyard house for a grown child, more solar — all bolt onto this skeleton.</li>
+          <li><strong>Resilience as the goal</strong> — a farm that feeds the family, powers itself and survives a drought is wealth that doesn't depend on markets.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><span class="lab">The through-line</span>Start small and dry-proof. Plant the slow things first. Close every loop you can. Let the land — soil, trees, water — do the compounding. In ten years you won't have a house with a farm around it; you'll have a living system your family is simply part of.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="mono">REGUR FARM · YADGIR, KARNATAKA · 3.5 ACRES · PHASED PERMACULTURE MASTER PLAN</p>
+    <p>All dimensions, quantities, costs and subsidy figures are indicative 2026 planning estimates for North Karnataka and must be validated on-site: a contour/slope survey, a borewell yield &amp; water-quality test, a black-cotton-soil geotechnical test, and current PM Surya Ghar / PM-KUSUM (Karnataka) terms via an MNRE-empanelled vendor. This document is a design brief to take to a local architect, well-driller and agriculture/horticulture officer — not a substitute for them.</p>
+  </div>
+</footer>
+
+</body>
+</html>
